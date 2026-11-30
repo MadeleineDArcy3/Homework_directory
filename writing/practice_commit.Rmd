@@ -6,7 +6,7 @@ output: html_document
 ---
 
 
-# test 
+# Choice 2: Monthly Homicides in Baltimore 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
@@ -17,14 +17,18 @@ knitr::opts_chunk$set(echo = TRUE)
 list.files("../data")
 
 ```
-# reading in data for practice 
+# reading in data
 ``` {r, reading in homicide data}
 library(tidyverse)
 homicides <- read_csv("../data/homicide-data.csv")
+#test data set-----------------------------------------------------
+head(homicides) 
+```
+```{r, set up code}
+library(lubridate)
+baltimore <- homicides %>%
+  filter(city == "Baltimore") %>%
+  mutate(reported_date = ymd(reported_date))
+#filter to Baltimore, make date stored properly -------------------
 ```
 
-# making sure push and pull is working 
-```{r, testing}
-
-head(homicides)
-```
