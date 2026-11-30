@@ -46,3 +46,18 @@ baltimore_month <- baltimore %>%
 head(baltimore_month) 
 
 ```
+```{r, plotting the data (initial plot)}
+# simplified initial plot----------------------------------------- 
+first_baltimore_plot <- ggplot(baltimore_month, aes(x = date, y = homicides))+
+  geom_col(aes(fill = season))+
+  scale_fill_manual(values = c("Summer" = "lightgray", "Winter" = "lightblue"))+
+  ggtitle("Homicides in Baltimore, MD")+
+  labs(x = "Date", y = "Monthly Homicides", fill = NULL)+
+  theme_dark()
+  
+first_baltimore_plot
+
+# saving initial plot to folder---------------------------------
+ggsave("../figures/first_baltimore_homicides_plot.png", plot = baltimore_plot,
+       width = 10, height = 4)
+```
