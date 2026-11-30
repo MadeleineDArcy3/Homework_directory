@@ -13,7 +13,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ```{r, list files in directory}
 
-#test commit-----------------------------------------
+# test commit-----------------------------------------
 list.files("../data")
 
 ```
@@ -21,7 +21,7 @@ list.files("../data")
 ``` {r, reading in homicide data}
 library(tidyverse)
 homicides <- read_csv("../data/homicide-data.csv")
-#test data set-----------------------------------------------------
+# test data set--------------------------------------------------
 head(homicides) 
 ```
 ```{r, set up code}
@@ -29,6 +29,20 @@ library(lubridate)
 baltimore <- homicides %>%
   filter(city == "Baltimore") %>%
   mutate(reported_date = ymd(reported_date))
-#filter to Baltimore, make date stored properly -------------------
+# filter to Baltimore, make date stored properly -----------------
 ```
 
+```{r, homicides per month & summer/winter labels}
+# homicides per month data-----------------------------------------
+baltimore_month <- baltimore %>%
+  mutate(year = year(reported_date), 
+         month = month(reported_date)) %>%
+  count(year, month, name = "homicides") %>% 
+  mutate(date = make_date(year, month, 1)) %>%
+  mutate(season = if_else(month %in% 5:10, "Summer","Winter")) 
+# season labels--------------------------------------------------
+
+# check data frame -----------------------------------------------
+head(baltimore_month) 
+
+```
