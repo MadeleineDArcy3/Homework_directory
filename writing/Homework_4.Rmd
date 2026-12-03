@@ -54,7 +54,7 @@ head(baltimore_month)
 # Arrest of Freddie Gray -----------------------------------------------------
 freddie_date <- ymd("2015-04-12")
 
-# simplified initial plot----------------------------------------------------
+# plotting data ----------------------------------------------------
 final_baltimore_plot <- ggplot(baltimore_month, aes(x = date, y = homicides))+
   geom_col(aes(fill = season))+
   scale_fill_manual(values = c("Summer" = "lightgray", "Winter" = "lightblue"))+
@@ -68,7 +68,7 @@ final_baltimore_plot <- ggplot(baltimore_month, aes(x = date, y = homicides))+
 #print plot---------------------------------------------------------------  
 final_baltimore_plot
 
-# saving initial plot to folder---------------------------------------------
+# saving final plot to folder---------------------------------------------
 ggsave("../figures/baltimore_homicides_final.png", plot = final_baltimore_plot,
        width = 10, height = 4)
 ```
