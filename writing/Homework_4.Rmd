@@ -14,13 +14,7 @@ output:
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-```{r, list files in directory}
-
-# test commit-----------------------------------------
-list.files("../data")
-
-```
-# reading in data
+# Reading in data
 ``` {r, reading in homicide data}
 library(tidyverse)
 homicides <- read_csv("../data/homicide-data.csv")
@@ -35,6 +29,7 @@ baltimore <- homicides %>%
 # filter to Baltimore, make date stored properly -----------------
 ```
 
+# Set Up Code 
 ```{r, homicides per month & summer/winter labels}
 # homicides per month data-----------------------------------------
 baltimore_month <- baltimore %>%
@@ -49,7 +44,9 @@ baltimore_month <- baltimore %>%
 head(baltimore_month) 
 
 ```
-```{r, plotting the data (initial plot)}
+
+# Generating Plot 
+```{r, plotting the data (final plot), fig.width = 10, fig.height = 5}
 
 # Arrest of Freddie Gray -----------------------------------------------------
 freddie_date <- ymd("2015-04-12")
